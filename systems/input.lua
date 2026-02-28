@@ -6,9 +6,12 @@ function Input.update(game)
 end
 
 local keyToDir = {
-    q = 4, w = 3, e = 2,
-    a = 5, d = 1,
-    z = 6, x = 6, c = 1
+	w = 3, -- +q
+	c = 6, -- -q
+	a = 4, -- s
+    f = 1, -- 
+	e = 2,
+	z = 5
 }
 
 function Input.keypressed(game, key)

@@ -6,7 +6,7 @@ local Render = require("systems.render")
 local Game = {}
 
 function Game:init()
-    self.map = Map.new(20) -- radius
+    self.map = Map.new(5) -- radius
     self.player = Player.new(0, 0, 0)
 
     self.entities = { self.player }
