@@ -15,8 +15,12 @@ function Map.new(radius)
                 local key = q .. "," .. r
                 self.tiles[key] = {
                     q=q, r=r, s=s,
-                    blocked = false
+                    blocked = false,
+					color = {math.random(255),
+							math.random(255),
+							math.random(255)}
                 }
+
             end
         end
     end

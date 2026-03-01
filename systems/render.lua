@@ -2,11 +2,10 @@ local Layout = require("hex.layout")
 
 local Render = {}
 
-local function drawHex(x, y, size, orientation)
-	if orientation == nil then
-		orientation = 'flat'
-	end
-
+local function drawHex(x, y, size, props)
+		
+	local orientation = props.orientation or 'flat'
+	local color = props.color or {0,0,0}
 	local verticies, angles = {}, {}
 	
 	angles['flat'] = {30, 90, 150, 210, 270, 330}
@@ -22,9 +21,10 @@ local function drawHex(x, y, size, orientation)
 
 		i = i + 2
 	end
-	
+	love.graphics.push()
+	love.graphics.setColor(love.math.colorFromBytes(unpack(color)))
 	love.graphics.polygon("line", verticies)
-	
+	love.graphics.pop()
 	
 end
 
@@ -34,9 +34,10 @@ function Render.draw(game)
     love.graphics.push()
     love.graphics.translate(ww / 2, hh / 2)
 
-    for _, tile in pairs(game.map.tiles) do
+	for _, tile in pairs(game.map.tiles) do
         local x, y = Layout.hexToPixel(tile)
-        drawHex(x, y, Layout.size)
+	
+        drawHex(x, y, Layout.size, {color=tile.color})
     end
 
     -- Draw player
@@ -55,16 +56,16 @@ function Render.draw(game)
 	local rx, ry =Layout.hexToPixel(R)
 	local sx, sy =Layout.hexToPixel(S)
 	
-	love.graphics.setColor(255*.8,255*.25,255*0)
+	love.graphics.setColor(.8,.25,0)
 	love.graphics.line(qx,qy,ox,oy)
 		
-	love.graphics.setColor(255*0,255*.8,255*.25)
+	love.graphics.setColor(0,.8,.25)
 	love.graphics.line(rx,ry,ox,oy)
 		
-	love.graphics.setColor(255*.25,255*0,255*.8)
+	love.graphics.setColor(.25,0,.8)
 	love.graphics.line(sx,sy,ox,oy)
 
-	love.graphics.setColor(255,255,255)
+	love.graphics.setColor(1,1,1)
 	-- love.graphics.draw()
 
 
