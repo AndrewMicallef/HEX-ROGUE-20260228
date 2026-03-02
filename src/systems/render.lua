@@ -56,6 +56,9 @@ function Render.draw(game)
 	S.q, S.r = 1,-1
 	O.q, O.r = 0,0
 	
+	love.graphics.push()
+    love.graphics.translate(5*ww / 8, 5*hh / 8)
+
 	local ox, oy =Layout.hexToPixel(O)
 	local qx, qy =Layout.hexToPixel(Q)
 	local rx, ry =Layout.hexToPixel(R)
@@ -71,8 +74,8 @@ function Render.draw(game)
 	love.graphics.line(sx,sy,ox,oy)
 
 	love.graphics.setColor(1,1,1)
+	love.graphics.pop()
 	-- love.graphics.draw()
-s
 	
 	-- render player stats
 	local mv = player.stats.MV
