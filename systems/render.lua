@@ -21,10 +21,12 @@ local function drawHex(x, y, size, props)
 
 		i = i + 2
 	end
-	love.graphics.push()
+	
 	love.graphics.setColor(love.math.colorFromBytes(unpack(color)))
+	love.graphics.polygon("fill", verticies)
+	love.graphics.setColor(1,1,1)
 	love.graphics.polygon("line", verticies)
-	love.graphics.pop()
+	
 	
 end
 
