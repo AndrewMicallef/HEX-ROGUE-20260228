@@ -11,7 +11,7 @@ local keyToDir = {
 	a = 4, -- s
     f = 1, -- 
 	e = 2,
-	z = 5
+	x = 5
 }
 
 function Input.keypressed(game, key)

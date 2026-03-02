@@ -22,7 +22,7 @@ local function drawHex(x, y, size, props)
 		i = i + 2
 	end
 	
-	love.graphics.setColor(love.math.colorFromBytes(unpack(color)))
+	love.graphics.setColor(unpack(color))
 	love.graphics.polygon("fill", verticies)
 	love.graphics.setColor(1,1,1)
 	love.graphics.polygon("line", verticies)
@@ -45,7 +45,15 @@ function Render.draw(game)
     -- Draw player
 	local player = game.player
     local px, py = Layout.hexToPixel(game.player)
+	love.graphics.setColor(unpack(player.color))
     love.graphics.print(player.char, px - 4, py - 8)
+	
+	local monsters = game.monsters
+	for i, monster in ipairs(game.monsters) do
+		local mx, my = Layout.hexToPixel(monster)
+		love.graphics.setColor(unpack(monster.color))
+		love.graphics.print(monster.char, mx - 4, my - 8)
+	end
 	
     love.graphics.pop()
 

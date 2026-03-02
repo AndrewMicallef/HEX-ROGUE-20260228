@@ -16,9 +16,9 @@ function Map.new(radius)
                 self.tiles[key] = {
                     q=q, r=r, s=s,
                     blocked = false,
-					color = {math.random(255),
-							math.random(255),
-							math.random(255)}
+					color = {math.random()*.3,
+							math.random(),
+							math.random()*.3, .3}
                 }
 
             end

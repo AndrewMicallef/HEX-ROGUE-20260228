@@ -17,6 +17,8 @@ function Player.new(q, r, s)
 		LK = rdN(3,6), -- Luck
 	}
 	
+	self.color = {math.random(), math.random(), math.random()}
+	
     return self
 end
 
