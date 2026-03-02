@@ -1,4 +1,4 @@
-local Layout = require("hex.layout")
+local Layout = require("src/hex.layout")
 
 local Render = {}
 

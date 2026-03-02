@@ -1,4 +1,5 @@
-local Game = require("core.game")
+-- require 'src/Dependencies'
+Game = require "src/core.game"
 
 function love.load()
     Game:init()

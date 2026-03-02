@@ -1,4 +1,4 @@
-local Entity = require("entities.entity")
+local Entity = require("src/entities.entity")
 
 local Player = {}
 Player.__index = Player

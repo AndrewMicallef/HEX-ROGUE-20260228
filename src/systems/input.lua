@@ -1,4 +1,4 @@
-local Hex = require("hex.hex")
+local Hex = require("src/hex.hex")
 
 local Input = {}
 

@@ -1,7 +1,7 @@
-local Map = require("hex.map")
-local Player = require("entities.player")
-local Input = require("systems.input")
-local Render = require("systems.render")
+local Map = require("src/hex.map")
+local Player = require("src/entities.player")
+local Input = require("src/systems.input")
+local Render = require("src/systems.render")
 
 local Game = {}
 
