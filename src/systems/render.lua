@@ -8,8 +8,8 @@ local function drawHex(x, y, size, props)
 	local color = props.color or {0,0,0}
 	local verticies, angles = {}, {}
 	
-	angles['flat'] = {30, 90, 150, 210, 270, 330}
-	angles['pointy'] = {0,60,120,180,240,300}
+	angles.flat = {30, 90, 150, 210, 270, 330}
+	angles.pointy = {0,60,120,180,240,300}
 	
 	
 	vertices = {}
@@ -43,8 +43,11 @@ function Render.draw(game)
     end
 
     -- Draw player
+	local player = game.player
     local px, py = Layout.hexToPixel(game.player)
-    love.graphics.print("@", px - 4, py - 8)
+    love.graphics.print(player.char, px - 4, py - 8)
+	
+    love.graphics.pop()
 
 	-- Draw Direction vectors
 	local Q, R, S, O = {}, {}, {}, {}
@@ -69,11 +72,20 @@ function Render.draw(game)
 
 	love.graphics.setColor(1,1,1)
 	-- love.graphics.draw()
-
-
+s
 	
+	-- render player stats
+	local mv = player.stats.MV
+	local hp = player.stats.HP 
+	local cs = player.stats.CS
+	local lk = player.stats.LK
+
+	love.graphics.printf("MV:" .. mv, 0, 0, 100)
+	love.graphics.printf("HP:" .. hp, 0, 10, 100)
+	love.graphics.printf("CS:" .. cs, 0, 20, 100)
+	love.graphics.printf("LK:" .. lk, 0, 30, 100)
+	 
 	
-    love.graphics.pop()
 end
 
 return Render

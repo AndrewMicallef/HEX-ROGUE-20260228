@@ -9,6 +9,16 @@ function Game:init()
     self.map = Map.new(5) -- radius
     self.player = Player.new(0, 0, 0)
 
+	local mv = self.player.stats.MV
+	local hp = self.player.stats.HP 
+	local cs = self.player.stats.CS
+	local lk = self.player.stats.LK
+
+	print("MV:" .. mv)
+	print("HP:" .. hp)
+	print("CS:" .. cs)
+	print("LK:" .. lk)
+
     self.entities = { self.player }
 end
 
