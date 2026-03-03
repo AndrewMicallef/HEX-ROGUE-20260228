@@ -91,11 +91,16 @@ function Render.draw(game)
 	local cs = player.stats.CS
 	local lk = player.stats.LK
 
-	love.graphics.printf("MV:" .. mv, 0, 0, 100)
-	love.graphics.printf("HP:" .. hp, 0, 10, 100)
-	love.graphics.printf("CS:" .. cs, 0, 20, 100)
-	love.graphics.printf("LK:" .. lk, 0, 30, 100)
-	 
+	love.graphics.printf("MV: " .. mv, 0, 0, 100)
+	love.graphics.printf({{.9, .3, .3}, "HP: ", {1,1,1}, hp}, 0, 10, 100)
+	love.graphics.printf("CS: " .. cs, 0, 20, 100)
+	love.graphics.printf({{.1,.5, .9}, "LK: ", {1,1,1}, lk}, 0, 30, 100)
+	
+	
+	local pq, pr = player.q, player.r
+	
+	local format = "coords: (%2d, %2d)"
+	love.graphics.printf(string.format(format, pq, pr), ww-110, 5, 100, 'right')
 	
 end
 
